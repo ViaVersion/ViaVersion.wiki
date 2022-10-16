@@ -14,6 +14,7 @@ import com.viaversion.viaversion.rewriter.SoundRewriter;
 import com.viaversion.viaversion.rewriter.StatisticsRewriter;
 import com.viaversion.viaversion.rewriter.TagRewriter;
 
+// Replace the package, Protocol1_yTo1_x, ClientboundPacketsOld, ClientboundPacketsNew, ServerboundPacketsOld, ServerboundPacketsNew, Entity1_zTypes, and the mappings versions
 // e.g. 1.20 clients on 1.19.1/2 servers = Protocol1_20To1_19_1 with ClientboundPackets1_19_1, ClientboundPackets1_19_1, ServerboundPackets1_19_1, ServerboundPackets1_19_1
 public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsOld, ClientboundPacketsNew, ServerboundPacketsOld, ServerboundPacketsNew> {
 
@@ -53,7 +54,7 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
     @Override
     public void init(final UserConnection user) {
         // Register the entity tracker - used for entity id/metadata rewriting AND for tracking world data sent to the client (then used for chunk data rewriting)
-        addEntityTracker(user, new EntityTrackerBase(user, EntityTypes.PLAYER));
+        addEntityTracker(user, new EntityTrackerBase(user, Entity1_zTypes.PLAYER)); // e.g. Entity1_19Types
     }
 
     // Overriding these three methods is important as they are relied on various rewriter classes
@@ -74,72 +75,69 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 }
 ```
 ```java
-package com.viaversion.viaversion.protocols.protocol1_20to1_19_1.packets;
+package com.viaversion.viaversion.protocols.protocol1_yto1_x.packets;
 
 import com.viaversion.viaversion.api.type.Type;
-import com.viaversion.viaversion.protocols.protocol1_16to1_15_2.data.RecipeRewriter1_16;
-import com.viaversion.viaversion.protocols.protocol1_18to1_17_1.types.Chunk1_18Type;
-import com.viaversion.viaversion.protocols.protocol1_19_1to1_19.ClientboundPackets1_19_1;
-import com.viaversion.viaversion.protocols.protocol1_19to1_18_2.ServerboundPackets1_19;
-import com.viaversion.viaversion.protocols.protocol1_20to1_19_1.Protocol1_20To1_19_1;
 import com.viaversion.viaversion.rewriter.BlockRewriter;
 import com.viaversion.viaversion.rewriter.ItemRewriter;
 
-public final class InventoryPackets extends ItemRewriter<Protocol1_20To1_19_1> {
+// Replace the package, Protocol1_yTo1_x, ClientboundPacketsOld, ServerboundPacketsNew, Chunk1_zType, RecipeRewriter1_z
+public final class InventoryPackets extends ItemRewriter<Protocol1_yTo1_x> {
 
-    public InventoryPackets(Protocol1_20To1_19_1 protocol) {
+    public InventoryPackets(Protocol1_yTo1_x protocol) {
         super(protocol);
     }
 
     @Override
     public void registerPackets() {
+        // Registery block and block state id changes
         final BlockRewriter blockRewriter = new BlockRewriter(protocol, Type.POSITION1_14);
-        blockRewriter.registerBlockAction(ClientboundPackets1_19_1.BLOCK_ACTION);
-        blockRewriter.registerBlockChange(ClientboundPackets1_19_1.BLOCK_CHANGE);
-        blockRewriter.registerVarLongMultiBlockChange(ClientboundPackets1_19_1.MULTI_BLOCK_CHANGE);
-        blockRewriter.registerEffect(ClientboundPackets1_19_1.EFFECT, 1010, 2001);
-        blockRewriter.registerChunkData1_19(ClientboundPackets1_19_1.CHUNK_DATA, Chunk1_18Type::new);
+        blockRewriter.registerBlockAction(ClientboundPacketsOld.BLOCK_ACTION);
+        blockRewriter.registerBlockChange(ClientboundPacketsOld.BLOCK_CHANGE);
+        blockRewriter.registerVarLongMultiBlockChange(ClientboundPacketsOld.MULTI_BLOCK_CHANGE);
+        blockRewriter.registerEffect(ClientboundPacketsOld.EFFECT, 1010, 2001);
+        blockRewriter.registerChunkData1_19(ClientboundPacketsOld.CHUNK_DATA, Chunk1_zType::new); // e.g. Chunk1_19Type
 
-        registerSetCooldown(ClientboundPackets1_19_1.COOLDOWN);
-        registerWindowItems1_17_1(ClientboundPackets1_19_1.WINDOW_ITEMS);
-        registerSetSlot1_17_1(ClientboundPackets1_19_1.SET_SLOT);
-        registerAdvancements(ClientboundPackets1_19_1.ADVANCEMENTS, Type.FLAT_VAR_INT_ITEM);
-        registerEntityEquipmentArray(ClientboundPackets1_19_1.ENTITY_EQUIPMENT);
-        registerClickWindow1_17_1(ServerboundPackets1_19.CLICK_WINDOW);
-        registerTradeList1_19(ClientboundPackets1_19_1.TRADE_LIST);
-        registerCreativeInvAction(ServerboundPackets1_19.CREATIVE_INVENTORY_ACTION, Type.FLAT_VAR_INT_ITEM);
-        registerWindowPropertyEnchantmentHandler(ClientboundPackets1_19_1.WINDOW_PROPERTY);
-        registerSpawnParticle1_19(ClientboundPackets1_19_1.SPAWN_PARTICLE);
+        // Registers item id changes
+        registerSetCooldown(ClientboundPacketsOld.COOLDOWN);
+        registerWindowItems1_17_1(ClientboundPacketsOld.WINDOW_ITEMS);
+        registerSetSlot1_17_1(ClientboundPacketsOld.SET_SLOT);
+        registerAdvancements(ClientboundPacketsOld.ADVANCEMENTS, Type.FLAT_VAR_INT_ITEM);
+        registerEntityEquipmentArray(ClientboundPacketsOld.ENTITY_EQUIPMENT);
+        registerClickWindow1_17_1(ServerboundPacketsNew.CLICK_WINDOW);
+        registerTradeList1_19(ClientboundPacketsOld.TRADE_LIST);
+        registerCreativeInvAction(ServerboundPacketsNew.CREATIVE_INVENTORY_ACTION, Type.FLAT_VAR_INT_ITEM);
+        registerWindowPropertyEnchantmentHandler(ClientboundPacketsOld.WINDOW_PROPERTY);
+        registerSpawnParticle1_19(ClientboundPacketsOld.SPAWN_PARTICLE);
 
-        new RecipeRewriter1_16(protocol).registerDefaultHandler(ClientboundPackets1_19_1.DECLARE_RECIPES);
+        // e.g. RecipeRewriter1_16
+        new RecipeRewriter1_z(protocol).registerDefaultHandler(ClientboundPacketsOld.DECLARE_RECIPES);
     }
 }
 ```
 ```java
-package com.viaversion.viaversion.protocols.protocol1_20to1_19_1.packets;
+package com.viaversion.viaversion.protocols.protocol1_yto1_x.packets;
 
-import com.viaversion.viaversion.api.minecraft.entities.Entity1_19Types;
 import com.viaversion.viaversion.api.minecraft.entities.EntityType;
 import com.viaversion.viaversion.api.protocol.remapper.PacketRemapper;
 import com.viaversion.viaversion.api.type.Type;
-import com.viaversion.viaversion.api.type.types.version.Types1_19;
-import com.viaversion.viaversion.protocols.protocol1_19_1to1_19.ClientboundPackets1_19_1;
-import com.viaversion.viaversion.protocols.protocol1_20to1_19_1.Protocol1_20To1_19_1;
 import com.viaversion.viaversion.rewriter.EntityRewriter;
 
-public final class EntityPackets extends EntityRewriter<Protocol1_20To1_19_1> {
+// Replace the package, Protocol1_yTo1_x, ClientboundPacketsOld, Entity1_zTypes, Types1_z
+public final class EntityPackets extends EntityRewriter<Protocol1_yTo1_x> {
 
-    public EntityPackets(final Protocol1_20To1_19_1 protocol) {
+    public EntityPackets(final Protocol1_yTo1_x protocol) {
         super(protocol);
     }
 
     @Override
     public void registerPackets() {
-        registerTrackerWithData1_19(ClientboundPackets1_19_1.SPAWN_ENTITY, Entity1_19Types.FALLING_BLOCK);
-        registerMetadataRewriter(ClientboundPackets1_19_1.ENTITY_METADATA, Types1_19.METADATA_LIST);
-        registerRemoveEntities(ClientboundPackets1_19_1.REMOVE_ENTITIES);
+        // Tracks entities, applies metadata rewrites registered below, untracks entities
+        registerTrackerWithData1_19(ClientboundPacketsOld.SPAWN_ENTITY, Entity1_zTypes.FALLING_BLOCK);
+        registerMetadataRewriter(ClientboundPacketsOld.ENTITY_METADATA, Types1_z.METADATA_LIST);
+        registerRemoveEntities(ClientboundPacketsOld.REMOVE_ENTITIES);
 
-        protocol.registerClientbound(ClientboundPackets1_19_1.JOIN_GAME, new PacketRemapper() {
+        protocol.registerClientbound(ClientboundPacketsOld.JOIN_GAME, new PacketRemapper() {
             @Override
             public void registerMap() {
                 map(Type.INT); // Entity id
@@ -150,27 +148,29 @@ public final class EntityPackets extends EntityRewriter<Protocol1_20To1_19_1> {
                 map(Type.NBT); // Dimension registry
                 map(Type.STRING); // Dimension key
                 map(Type.STRING); // World
-                handler(dimensionDataHandler());
-                handler(biomeSizeTracker());
-                handler(worldDataTrackerHandlerByKey());
+                handler(dimensionDataHandler()); // Caches dimensions to access data like height later
+                handler(biomeSizeTracker()); // Tracks the amount of biomes sent for chunk data
+                handler(worldDataTrackerHandlerByKey()); // Tracks world height and name for chunk data and entity (un)tracking
             }
         });
 
-        protocol.registerClientbound(ClientboundPackets1_19_1.RESPAWN, new PacketRemapper() {
+        protocol.registerClientbound(ClientboundPacketsOld.RESPAWN, new PacketRemapper() {
             @Override
             public void registerMap() {
                 map(Type.STRING); // Dimension
                 map(Type.STRING); // World
-                handler(worldDataTrackerHandlerByKey());
+                handler(worldDataTrackerHandlerByKey()); // Tracks world height and name for chunk data and entity (un)tracking
             }
         });
     }
 
     @Override
     protected void registerRewrites() {
-        registerMetaTypeHandler(Types1_19.META_TYPES.itemType, Types1_19.META_TYPES.blockStateType, Types1_19.META_TYPES.particleType);
+        // Registers registry type id changes
+        registerMetaTypeHandler(Types1_z.META_TYPES.itemType, Types1_z.META_TYPES.blockStateType, Types1_z.META_TYPES.particleType);
 
-        filter().filterFamily(Entity1_19Types.MINECART_ABSTRACT).index(11).handler((event, meta) -> {
+        // Minecarts are special
+        filter().filterFamily(Entity1_zTypes.MINECART_ABSTRACT).index(11).handler((event, meta) -> {
             // Convert to new block id
             final int data = (int) meta.getValue();
             meta.setValue(protocol.getMappingData().getNewBlockStateId(data));
@@ -179,12 +179,13 @@ public final class EntityPackets extends EntityRewriter<Protocol1_20To1_19_1> {
 
     @Override
     public void onMappingDataLoaded() {
+        // Automatically map entity id changes AFTER entity ids have been loaded
         mapTypes();
     }
 
     @Override
     public EntityType typeFromId(final int type) {
-        return Entity1_19Types.getTypeFromId(type);
+        return Entity1_zTypes.getTypeFromId(type);
     }
 }
 ```
