@@ -1,5 +1,7 @@
 ## Creating a protocol for a new major version
 Here's a template to be copied when creating new protocol transformers for the very latest (!) Minecraft version.
+
+### Main protocol class
 ```java
 package com.viaversion.viaversion.protocols.protocol1_yto1_x;
 
@@ -74,6 +76,8 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
     }
 }
 ```
+
+### Item and block handling
 ```java
 package com.viaversion.viaversion.protocols.protocol1_yto1_x.packets;
 
@@ -115,6 +119,8 @@ public final class InventoryPackets extends ItemRewriter<Protocol1_yTo1_x> {
     }
 }
 ```
+
+### Entity handling
 ```java
 package com.viaversion.viaversion.protocols.protocol1_yto1_x.packets;
 
