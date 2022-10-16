@@ -1,59 +1,62 @@
 ## Creating a protocol for a new major version
 Here's a template to be copied when creating new protocol transformers for the very latest (!) Minecraft version.
 ```java
-package com.viaversion.viaversion.protocols.protocol1_20to1_19_1;
+package com.viaversion.viaversion.protocols.protocol1_yto1_x;
 
 import com.viaversion.viaversion.api.connection.UserConnection;
 import com.viaversion.viaversion.api.data.MappingData;
 import com.viaversion.viaversion.api.data.MappingDataBase;
-import com.viaversion.viaversion.api.minecraft.entities.Entity1_19Types;
 import com.viaversion.viaversion.api.protocol.AbstractProtocol;
 import com.viaversion.viaversion.api.rewriter.EntityRewriter;
 import com.viaversion.viaversion.api.rewriter.ItemRewriter;
 import com.viaversion.viaversion.data.entity.EntityTrackerBase;
-import com.viaversion.viaversion.protocols.protocol1_19_1to1_19.ClientboundPackets1_19_1;
-import com.viaversion.viaversion.protocols.protocol1_19_1to1_19.ServerboundPackets1_19_1;
-import com.viaversion.viaversion.protocols.protocol1_20to1_19_1.packets.EntityPackets;
-import com.viaversion.viaversion.protocols.protocol1_20to1_19_1.packets.InventoryPackets;
 import com.viaversion.viaversion.rewriter.SoundRewriter;
 import com.viaversion.viaversion.rewriter.StatisticsRewriter;
 import com.viaversion.viaversion.rewriter.TagRewriter;
 
-public final class Protocol1_20To1_19_1 extends AbstractProtocol<ClientboundPackets1_19_1, ClientboundPackets1_19_1, ServerboundPackets1_19_1, ServerboundPackets1_19_1> {
+// e.g. 1.20 clients on 1.19.1/2 servers = Protocol1_20To1_19_1 with ClientboundPackets1_19_1, ClientboundPackets1_19_1, ServerboundPackets1_19_1, ServerboundPackets1_19_1
+public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsOld, ClientboundPacketsNew, ServerboundPacketsOld, ServerboundPacketsNew> {
 
-    public static final MappingData MAPPINGS = new MappingDataBase("1.19", "1.20");
+    public static final MappingData MAPPINGS = new MappingDataBase("1.x", "1.y"); // e.g. "1.19", "1.20"
     private final EntityPackets entityRewriter = new EntityPackets(this);
     private final InventoryPackets itemRewriter = new InventoryPackets(this);
 
-    public Protocol1_20To1_19_1() {
-        super(ClientboundPackets1_19_1.class, ClientboundPackets1_19_1.class, ServerboundPackets1_19_1.class, ServerboundPackets1_19_1.class);
+    public Protocol1_yTo1_x() {
+        // Passing the class types into the super constructor is needed for automatic packet type id remapping, but can otherwise be omitted
+        super(ClientboundPacketsOld.class, ClientboundPacketsNew.class, ServerboundPacketsOld.class, ServerboundPacketsNew.class);
     }
 
     @Override
     protected void registerPackets() {
+        // Add, remove, or rename tags here if needed
         final TagRewriter tagRewriter = new TagRewriter(this);
-        tagRewriter.registerGeneric(ClientboundPackets1_19_1.TAGS);
+        tagRewriter.registerGeneric(ClientboundPacketsOld.TAGS); // Registers the renames etc. as well as registry type id changes
 
         entityRewriter.register();
         itemRewriter.register();
 
+        // Registers sound id changes
         final SoundRewriter soundRewriter = new SoundRewriter(this);
-        soundRewriter.registerSound(ClientboundPackets1_19_1.SOUND);
-        soundRewriter.registerSound(ClientboundPackets1_19_1.ENTITY_SOUND);
+        soundRewriter.registerSound(ClientboundPacketsOld.SOUND);
+        soundRewriter.registerSound(ClientboundPacketsOld.ENTITY_SOUND);
 
-        new StatisticsRewriter(this).register(ClientboundPackets1_19_1.STATISTICS);
+        // Registers registry type id changes as well as stat id changes if also included in the json mappings
+        new StatisticsRewriter(this).register(ClientboundPacketsOld.STATISTICS);
     }
 
     @Override
     protected void onMappingDataLoaded() {
+        // Methods using entity type ids have to be called after mapping data has been loaded, since the ids on the enums are populated using those
         entityRewriter.onMappingDataLoaded();
     }
 
     @Override
     public void init(final UserConnection user) {
-        addEntityTracker(user, new EntityTrackerBase(user, Entity1_19Types.PLAYER));
+        // Register the entity tracker - used for entity id/metadata rewriting AND for tracking world data sent to the client (then used for chunk data rewriting)
+        addEntityTracker(user, new EntityTrackerBase(user, EntityTypes.PLAYER));
     }
 
+    // Overriding these three methods is important as they are relied on various rewriter classes
     @Override
     public MappingData getMappingData() {
         return MAPPINGS;
