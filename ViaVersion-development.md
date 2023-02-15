@@ -86,21 +86,21 @@ import com.viaversion.viaversion.rewriter.BlockRewriter;
 import com.viaversion.viaversion.rewriter.ItemRewriter;
 
 // Replace the package, Protocol1_yTo1_x, ClientboundPacketsOld, ServerboundPacketsNew, Chunk1_zType, RecipeRewriter1_z
-public final class InventoryPackets extends ItemRewriter<Protocol1_yTo1_x> {
+public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, ServerboundPacketsNew, Protocol1_yTo1_x> {
 
-    public InventoryPackets(Protocol1_yTo1_x protocol) {
+    public InventoryPackets(final Protocol1_yTo1_x protocol) {
         super(protocol);
     }
 
     @Override
     public void registerPackets() {
         // Registery block and block state id changes
-        final BlockRewriter blockRewriter = new BlockRewriter(protocol, Type.POSITION1_14);
+        final BlockRewriter<ClientboundPacketsOld> blockRewriter = new BlockRewriter<>(protocol, Type.POSITION1_14);
         blockRewriter.registerBlockAction(ClientboundPacketsOld.BLOCK_ACTION);
         blockRewriter.registerBlockChange(ClientboundPacketsOld.BLOCK_CHANGE);
         blockRewriter.registerVarLongMultiBlockChange(ClientboundPacketsOld.MULTI_BLOCK_CHANGE);
         blockRewriter.registerEffect(ClientboundPacketsOld.EFFECT, 1010, 2001);
-        blockRewriter.registerChunkData1_19(ClientboundPacketsOld.CHUNK_DATA, Chunk1_zType::new); // e.g. Chunk1_19Type
+        blockRewriter.registerChunkData1_19(ClientboundPacketsOld.CHUNK_DATA, Chunk1_zType::new); // e.g. Chunk1_18Type
 
         // Registers item id changes
         registerSetCooldown(ClientboundPacketsOld.COOLDOWN);
@@ -114,8 +114,8 @@ public final class InventoryPackets extends ItemRewriter<Protocol1_yTo1_x> {
         registerWindowPropertyEnchantmentHandler(ClientboundPacketsOld.WINDOW_PROPERTY);
         registerSpawnParticle1_19(ClientboundPacketsOld.SPAWN_PARTICLE);
 
-        // e.g. RecipeRewriter1_16
-        new RecipeRewriter1_z(protocol).registerDefaultHandler(ClientboundPacketsOld.DECLARE_RECIPES);
+        // e.g. RecipeRewriter1_19_3
+        new RecipeRewriter1_z<>(protocol).registerDefaultHandler(ClientboundPacketsOld.DECLARE_RECIPES);
     }
 }
 ```
@@ -130,7 +130,7 @@ import com.viaversion.viaversion.api.type.Type;
 import com.viaversion.viaversion.rewriter.EntityRewriter;
 
 // Replace the package, Protocol1_yTo1_x, ClientboundPacketsOld, Entity1_zTypes, Types1_z
-public final class EntityPackets extends EntityRewriter<Protocol1_yTo1_x> {
+public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, Protocol1_yTo1_x> {
 
     public EntityPackets(final Protocol1_yTo1_x protocol) {
         super(protocol);
@@ -140,7 +140,7 @@ public final class EntityPackets extends EntityRewriter<Protocol1_yTo1_x> {
     public void registerPackets() {
         // Tracks entities, applies metadata rewrites registered below, untracks entities
         registerTrackerWithData1_19(ClientboundPacketsOld.SPAWN_ENTITY, Entity1_zTypes.FALLING_BLOCK);
-        registerMetadataRewriter(ClientboundPacketsOld.ENTITY_METADATA, Types1_z.METADATA_LIST);
+        registerMetadataRewriter(ClientboundPacketsOld.ENTITY_METADATA, Types1_z.METADATA_LIST); // Specify old and new metadata list if changed
         registerRemoveEntities(ClientboundPacketsOld.REMOVE_ENTITIES);
 
         protocol.registerClientbound(ClientboundPacketsOld.JOIN_GAME, new PacketRemapper() {
