@@ -32,19 +32,19 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
     @Override
     protected void registerPackets() {
         // Add, remove, or rename tags here if needed
-        final TagRewriter tagRewriter = new TagRewriter(this);
+        final TagRewriter<ClientboundPacketsOld> tagRewriter = new TagRewriter<>(this);
         tagRewriter.registerGeneric(ClientboundPacketsOld.TAGS); // Registers the renames etc. as well as registry type id changes
 
         entityRewriter.register();
         itemRewriter.register();
 
         // Registers sound id changes
-        final SoundRewriter soundRewriter = new SoundRewriter(this);
+        final SoundRewriter<ClientboundPacketsOld> soundRewriter = new SoundRewriter<>(this);
         soundRewriter.registerSound(ClientboundPacketsOld.SOUND);
         soundRewriter.registerSound(ClientboundPacketsOld.ENTITY_SOUND);
 
         // Registers registry type id changes as well as stat id changes if also included in the json mappings
-        new StatisticsRewriter(this).register(ClientboundPacketsOld.STATISTICS);
+        new StatisticsRewriter<>(this).register(ClientboundPacketsOld.STATISTICS);
     }
 
     @Override
@@ -66,12 +66,12 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
     }
 
     @Override
-    public EntityRewriter getEntityRewriter() {
+    public EntityPackets getEntityRewriter() {
         return entityRewriter;
     }
 
     @Override
-    public ItemRewriter getItemRewriter() {
+    public InventoryPackets getItemRewriter() {
         return itemRewriter;
     }
 }
