@@ -49,6 +49,9 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 
     @Override
     protected void onMappingDataLoaded() {
+        // Uncomment this if the entity types enum has been newly added specificly for this Protocol
+        // Entity1_zTypes.initialize(this);
+
         // Methods using entity type ids have to be called after mapping data has been loaded, since the ids on the enums are populated using those
         entityRewriter.onMappingDataLoaded();
     }
@@ -56,7 +59,7 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
     @Override
     public void init(final UserConnection user) {
         // Register the entity tracker - used for entity id/metadata rewriting AND for tracking world data sent to the client (then used for chunk data rewriting)
-        addEntityTracker(user, new EntityTrackerBase(user, Entity1_zTypes.PLAYER)); // e.g. Entity1_19Types
+        addEntityTracker(user, new EntityTrackerBase(user, Entity1_zTypes.PLAYER)); // e.g. Entity1_19Types, being the NEW type
     }
 
     // Overriding these three methods is important as they are relied on various rewriter classes
