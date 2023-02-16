@@ -45,12 +45,41 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 
         // Registers registry type id changes as well as stat id changes if also included in the json mappings
         new StatisticsRewriter<>(this).register(ClientboundPacketsOld.STATISTICS);
+
+        // Uncomment if an existing type changed serialization format. Mappings for argument type keys can also be defined in mapping files
+        /*final CommandRewriter1_19_3<ClientboundPacketsOld> commandRewriter = new CommandRewriter1_19_3<ClientboundPacketsOld>(this) {
+            @Override
+            public void handleArgument(final PacketWrapper wrapper, final String argumentType) throws Exception {
+                if (argumentType.equals("minecraft:abc")) {
+                    // New argument
+                    wrapper.write(Type.INT, 0);
+                } else {
+                    super.handleArgument(wrapper, argumentType);
+                }
+            }
+        }.registerDeclareCommands1_19(ClientboundPacketsOld.DECLARE_COMMANDS);*/
+
+        // Uncomment if serialization of recipes changed and override the relevant method. Add new serializers to RecipeRewriter, or extend the last one for changes
+        /*new RecipeRewriter1_19_3<ClientboundPackets1_19_3>(this) {
+        }.registerDefaultHandler(ClientboundPackets1_19_3.DECLARE_RECIPES);*/
     }
 
     @Override
     protected void onMappingDataLoaded() {
         // Uncomment this if the entity types enum has been newly added specificly for this Protocol
         // Entity1_zTypes.initialize(this);
+
+        // Uncomment if a new particle was added = ids shifted; requires a new Types_ class copied from the last
+        /*Types1_19_4.PARTICLE.filler(this)
+                .reader("block", ParticleType.Readers.BLOCK)
+                .reader("block_marker", ParticleType.Readers.BLOCK)
+                .reader("dust", ParticleType.Readers.DUST)
+                .reader("falling_dust", ParticleType.Readers.BLOCK)
+                .reader("dust_color_transition", ParticleType.Readers.DUST_TRANSITION)
+                .reader("item", ParticleType.Readers.VAR_INT_ITEM)
+                .reader("vibration", ParticleType.Readers.VIBRATION)
+                .reader("sculk_charge", ParticleType.Readers.SCULK_CHARGE)
+                .reader("shriek", ParticleType.Readers.SHRIEK);*/
 
         // Methods using entity type ids have to be called after mapping data has been loaded, since the ids on the enums are populated using those
         entityRewriter.onMappingDataLoaded();
