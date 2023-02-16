@@ -61,7 +61,7 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 
         // Uncomment if serialization of recipes changed and override the relevant method. Add new serializers to RecipeRewriter, or extend the last one for changes
         /*new RecipeRewriter1_19_3<ClientboundPackets1_19_3>(this) {
-        }.registerDefaultHandler(ClientboundPackets1_19_3.DECLARE_RECIPES);*/
+        }.register(ClientboundPackets1_19_3.DECLARE_RECIPES);*/
     }
 
     @Override
@@ -148,6 +148,8 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
 
         // e.g. RecipeRewriter1_19_3
         new RecipeRewriter1_z<>(protocol).registerDefaultHandler(ClientboundPacketsOld.DECLARE_RECIPES);
+        // OR do this if serialization of recipes changed and override the relevant method. Add new serializers to RecipeRewriter, or extend the last one for changes
+        // new RecipeRewriter1_z<ClientboundPacketsOld>(this) {}.registerDefaultHandler(ClientboundPacketsOld.DECLARE_RECIPES);
     }
 }
 ```
