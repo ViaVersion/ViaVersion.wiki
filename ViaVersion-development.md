@@ -47,7 +47,7 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
         new StatisticsRewriter<>(this).register(ClientboundPacketsOld.STATISTICS);
 
         // Uncomment if an existing type changed serialization format. Mappings for argument type keys can also be defined in mapping files
-        /*final CommandRewriter1_19_3<ClientboundPacketsOld> commandRewriter = new CommandRewriter1_19_3<ClientboundPacketsOld>(this) {
+        /*final CommandRewriter1_z<ClientboundPacketsOld> commandRewriter = new CommandRewriter1_z<ClientboundPacketsOld>(this) {
             @Override
             public void handleArgument(final PacketWrapper wrapper, final String argumentType) throws Exception {
                 if (argumentType.equals("minecraft:abc")) {
@@ -129,6 +129,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
         blockRewriter.registerVarLongMultiBlockChange(ClientboundPacketsOld.MULTI_BLOCK_CHANGE);
         blockRewriter.registerEffect(ClientboundPacketsOld.EFFECT, 1010, 2001);
         blockRewriter.registerChunkData1_19(ClientboundPacketsOld.CHUNK_DATA, Chunk1_zType::new); // e.g. Chunk1_18Type
+        blockRewriter.registerBlockEntityData(ClientboundPacketsOld.BLOCK_ENTITY_DATA);
 
         // Registers item id changes
         registerSetCooldown(ClientboundPacketsOld.COOLDOWN);
@@ -143,9 +144,9 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
         registerSpawnParticle1_19(ClientboundPacketsOld.SPAWN_PARTICLE);
 
         // e.g. RecipeRewriter1_19_3, rewrites items
-        new RecipeRewriter1_z<>(protocol).registerDefaultHandler(ClientboundPacketsOld.DECLARE_RECIPES);
+        new RecipeRewriter1_z<>(protocol).register(ClientboundPacketsOld.DECLARE_RECIPES);
         // OR do this if serialization of recipes changed and override the relevant method. Add new serializers to RecipeRewriter, or extend the last one for changes
-        // new RecipeRewriter1_z<ClientboundPacketsOld>(this) {}.registerDefaultHandler(ClientboundPacketsOld.DECLARE_RECIPES);
+        // new RecipeRewriter1_z<ClientboundPacketsOld>(this) {}.register(ClientboundPacketsOld.DECLARE_RECIPES);
     }
 }
 ```
