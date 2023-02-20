@@ -62,6 +62,8 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 
     @Override
     protected void onMappingDataLoaded() {
+        super.onMappingDataLoaded(); // Calls load methods on rewriters
+
         // Uncomment this if the entity types enum has been newly added specificly for this Protocol
         // Entity1_zTypes.initialize(this);
 
@@ -76,9 +78,6 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
                 .reader("vibration", ParticleType.Readers.VIBRATION)
                 .reader("sculk_charge", ParticleType.Readers.SCULK_CHARGE)
                 .reader("shriek", ParticleType.Readers.SHRIEK);*/
-
-        // Methods using entity type ids have to be called after mapping data has been loaded, since the ids on the enums are populated using those
-        entityRewriter.onMappingDataLoaded();
     }
 
     @Override
