@@ -171,7 +171,7 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
     public void registerPackets() {
         // Tracks entities, applies metadata rewrites registered below, untracks entities
         registerTrackerWithData1_19(ClientboundPacketsOld.SPAWN_ENTITY, Entity1_zTypes.FALLING_BLOCK);
-        registerMetadataRewriter(ClientboundPacketsOld.ENTITY_METADATA, Types1_z.METADATA_LIST); // Specify old and new metadata list if changed
+        registerMetadataRewriter(ClientboundPacketsOld.ENTITY_METADATA, /*Types1_old.METADATA_LIST, */Types1_z.METADATA_LIST); // Specify old and new metadata list if changed
         registerRemoveEntities(ClientboundPacketsOld.REMOVE_ENTITIES);
 
         protocol.registerClientbound(ClientboundPacketsOld.JOIN_GAME, new PacketRemapper() {
@@ -203,14 +203,22 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
 
     @Override
     protected void registerRewrites() {
+        // Uncomment if metatype classes changed
+        /*filter().handler((event, meta) -> {
+            int id = meta.metaType().typeId();
+            if (id >= SomeAddedIndex) {
+                id++;
+            }
+            meta.setMetaType(Types1_19_4.META_TYPES.byId(id));
+        });*/
+
         // Registers registry type id changes
         registerMetaTypeHandler(Types1_z.META_TYPES.itemType, Types1_z.META_TYPES.blockStateType, Types1_z.META_TYPES.particleType);
 
         // Minecarts are special
-        filter().filterFamily(Entity1_zTypes.MINECART_ABSTRACT).index(11).handler((event, meta) -> {
-            // Convert to new block id
-            final int data = (int) meta.getValue();
-            meta.setValue(protocol.getMappingData().getNewBlockStateId(data));
+        filter().filterFamily(Entity1_19_4Types.MINECART_ABSTRACT).index(11).handler((event, meta) -> {
+            final int blockState = meta.value();
+            meta.setValue(protocol.getMappingData().getNewBlockStateId(blockState));
         });
     }
 
