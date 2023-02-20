@@ -223,7 +223,7 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
 
     @Override
     public void onMappingDataLoaded() {
-        // Automatically map entity id changes AFTER entity ids have been loaded
+        // IF ENTITY TYPES CHANGED: Automatically map entity id changes AFTER entity ids have been loaded
         mapTypes();
     }
 
