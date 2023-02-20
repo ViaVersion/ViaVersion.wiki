@@ -31,12 +31,11 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 
     @Override
     protected void registerPackets() {
+        super.registerPackets();
+
         // Add, remove, or rename tags here if needed
         final TagRewriter<ClientboundPacketsOld> tagRewriter = new TagRewriter<>(this);
         tagRewriter.registerGeneric(ClientboundPacketsOld.TAGS); // Registers the renames etc. as well as registry type id changes
-
-        entityRewriter.register();
-        itemRewriter.register();
 
         // Registers sound id changes
         final SoundRewriter<ClientboundPacketsOld> soundRewriter = new SoundRewriter<>(this);
