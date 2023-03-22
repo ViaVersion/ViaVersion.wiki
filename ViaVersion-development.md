@@ -3,8 +3,6 @@ Here's a template to be copied when creating new protocol transformers for the v
 
 ### Main protocol class
 ```java
-package com.viaversion.viaversion.protocols.protocol1_yto1_x;
-
 import com.viaversion.viaversion.api.connection.UserConnection;
 import com.viaversion.viaversion.api.data.MappingData;
 import com.viaversion.viaversion.api.data.MappingDataBase;
@@ -105,8 +103,6 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 
 ### Item and block handling
 ```java
-package com.viaversion.viaversion.protocols.protocol1_yto1_x.packets;
-
 import com.viaversion.viaversion.api.type.Type;
 import com.viaversion.viaversion.rewriter.BlockRewriter;
 import com.viaversion.viaversion.rewriter.ItemRewriter;
@@ -151,8 +147,6 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
 
 ### Entity handling
 ```java
-package com.viaversion.viaversion.protocols.protocol1_yto1_x.packets;
-
 import com.viaversion.viaversion.api.minecraft.entities.EntityType;
 import com.viaversion.viaversion.api.protocol.remapper.PacketRemapper;
 import com.viaversion.viaversion.api.type.Type;
