@@ -148,7 +148,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
 ### Entity handling
 ```java
 import com.viaversion.viaversion.api.minecraft.entities.EntityType;
-import com.viaversion.viaversion.api.protocol.remapper.PacketRemapper;
+import com.viaversion.viaversion.api.protocol.remapper.PacketHandlers;
 import com.viaversion.viaversion.api.type.Type;
 import com.viaversion.viaversion.rewriter.EntityRewriter;
 
@@ -166,9 +166,9 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
         registerMetadataRewriter(ClientboundPacketsOld.ENTITY_METADATA, /*Types1_old.METADATA_LIST, */Types1_z.METADATA_LIST); // Specify old and new metadata list if changed
         registerRemoveEntities(ClientboundPacketsOld.REMOVE_ENTITIES);
 
-        protocol.registerClientbound(ClientboundPacketsOld.JOIN_GAME, new PacketRemapper() {
+        protocol.registerClientbound(ClientboundPacketsOld.JOIN_GAME, new PacketHandlers() {
             @Override
-            public void registerMap() {
+            public void register() {
                 map(Type.INT); // Entity id
                 map(Type.BOOLEAN); // Hardcore
                 map(Type.UNSIGNED_BYTE); // Gamemode
@@ -183,9 +183,9 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
             }
         });
 
-        protocol.registerClientbound(ClientboundPacketsOld.RESPAWN, new PacketRemapper() {
+        protocol.registerClientbound(ClientboundPacketsOld.RESPAWN, new PacketHandlers() {
             @Override
-            public void registerMap() {
+            public void register() {
                 map(Type.STRING); // Dimension
                 map(Type.STRING); // World
                 handler(worldDataTrackerHandlerByKey()); // Tracks world height and name for chunk data and entity (un)tracking
