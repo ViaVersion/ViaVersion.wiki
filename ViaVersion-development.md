@@ -37,7 +37,7 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
 
         // Registers sound id changes
         final SoundRewriter<ClientboundPacketsOld> soundRewriter = new SoundRewriter<>(this);
-        soundRewriter.register1_19Sound(ClientboundPacketsOld.SOUND);
+        soundRewriter.register1_19_3Sound(ClientboundPacketsOld.SOUND);
         soundRewriter.registerSound(ClientboundPacketsOld.ENTITY_SOUND);
 
         // Registers registry type id changes as well as stat id changes if also included in the json mappings
