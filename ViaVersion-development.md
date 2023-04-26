@@ -120,7 +120,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
         final BlockRewriter<ClientboundPacketsOld> blockRewriter = new BlockRewriter<>(protocol, Type.POSITION1_14);
         blockRewriter.registerBlockAction(ClientboundPacketsOld.BLOCK_ACTION);
         blockRewriter.registerBlockChange(ClientboundPacketsOld.BLOCK_CHANGE);
-        blockRewriter.registerVarLongMultiBlockChange(ClientboundPacketsOld.MULTI_BLOCK_CHANGE);
+        blockRewriter.registerVarLongMultiBlockChange1_20(ClientboundPacketsOld.MULTI_BLOCK_CHANGE);
         blockRewriter.registerEffect(ClientboundPacketsOld.EFFECT, 1010, 2001);
         blockRewriter.registerChunkData1_19(ClientboundPacketsOld.CHUNK_DATA, Chunk1_zType::new); // e.g. Chunk1_18Type
         blockRewriter.registerBlockEntityData(ClientboundPacketsOld.BLOCK_ENTITY_DATA);
