@@ -129,7 +129,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
         registerSetCooldown(ClientboundPacketsOld.COOLDOWN);
         registerWindowItems1_17_1(ClientboundPacketsOld.WINDOW_ITEMS);
         registerSetSlot1_17_1(ClientboundPacketsOld.SET_SLOT);
-        registerAdvancements(ClientboundPacketsOld.ADVANCEMENTS, Type.FLAT_VAR_INT_ITEM);
+        registerAdvancements1_20(ClientboundPacketsOld.ADVANCEMENTS, Type.FLAT_VAR_INT_ITEM);
         registerEntityEquipmentArray(ClientboundPacketsOld.ENTITY_EQUIPMENT);
         registerClickWindow1_17_1(ServerboundPacketsNew.CLICK_WINDOW);
         registerTradeList1_19(ClientboundPacketsOld.TRADE_LIST);
