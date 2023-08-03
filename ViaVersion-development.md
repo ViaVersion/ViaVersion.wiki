@@ -98,6 +98,11 @@ public final class Protocol1_yTo1_x extends AbstractProtocol<ClientboundPacketsO
     public InventoryPackets getItemRewriter() {
         return itemRewriter;
     }
+
+    @Override
+    public ServerboundPacketsOld configurationAcknowledgedPacket() {
+        return ServerboundPacketsOld.CONFIGURATION_ACKNOWLEDGED;
+    }
 }
 ```
 
