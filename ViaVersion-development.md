@@ -116,7 +116,7 @@ import com.viaversion.viaversion.rewriter.ItemRewriter;
 public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, ServerboundPacketsNew, Protocol1_yTo1_x> {
 
     public InventoryPackets(final Protocol1_yTo1_x protocol) {
-        super(protocol);
+        super(protocol, Type.ITEM1_20_2, Type.ITEM1_20_2_VAR_INT_ARRAY);
     }
 
     @Override
@@ -134,7 +134,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
         registerSetCooldown(ClientboundPacketsOld.COOLDOWN);
         registerWindowItems1_17_1(ClientboundPacketsOld.WINDOW_ITEMS);
         registerSetSlot1_17_1(ClientboundPacketsOld.SET_SLOT);
-        registerAdvancements1_20(ClientboundPacketsOld.ADVANCEMENTS, Type.FLAT_VAR_INT_ITEM);
+        registerAdvancements1_20(ClientboundPacketsOld.ADVANCEMENTS);
         registerEntityEquipmentArray(ClientboundPacketsOld.ENTITY_EQUIPMENT);
         registerClickWindow1_17_1(ServerboundPacketsNew.CLICK_WINDOW);
         registerTradeList1_19(ClientboundPacketsOld.TRADE_LIST);
@@ -142,7 +142,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
         registerWindowPropertyEnchantmentHandler(ClientboundPacketsOld.WINDOW_PROPERTY);
         registerSpawnParticle1_19(ClientboundPacketsOld.SPAWN_PARTICLE);
 
-        // e.g. RecipeRewriter1_19_3, rewrites items
+        // e.g. RecipeRewriter1_20_2, rewrites items
         new RecipeRewriter1_z<>(protocol).register(ClientboundPacketsOld.DECLARE_RECIPES);
         // OR do this if serialization of recipes changed and override the relevant method. Add new serializers to RecipeRewriter, or extend the last one for changes
         // new RecipeRewriter1_z<ClientboundPacketsOld>(this) {}.register(ClientboundPacketsOld.DECLARE_RECIPES);
@@ -171,6 +171,7 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
         registerMetadataRewriter(ClientboundPacketsOld.ENTITY_METADATA, /*Types1_old.METADATA_LIST, */Types1_z.METADATA_LIST); // Specify old and new metadata list if changed
         registerRemoveEntities(ClientboundPacketsOld.REMOVE_ENTITIES);
 
+        // TODO Redo join, respawn; add registry data 
         protocol.registerClientbound(ClientboundPacketsOld.JOIN_GAME, new PacketHandlers() {
             @Override
             public void register() {
@@ -206,7 +207,7 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
             if (id >= SomeAddedIndex) {
                 id++;
             }
-            meta.setMetaType(Types1_19_4.META_TYPES.byId(id));
+            meta.setMetaType(Types1_20_2.META_TYPES.byId(id));
         });*/
 
         // Registers registry type id changes
