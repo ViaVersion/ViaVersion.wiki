@@ -172,6 +172,7 @@ public final class EntityPackets extends EntityRewriter<ClientboundPacketsOld, P
         registerRemoveEntities(ClientboundPacketsOld.REMOVE_ENTITIES);
 
         // TODO Redo join, respawn; add registry data 
+        //   Make sure to register registry trackers
         protocol.registerClientbound(ClientboundPacketsOld.JOIN_GAME, new PacketHandlers() {
             @Override
             public void register() {
