@@ -122,7 +122,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
     @Override
     public void registerPackets() {
         // Register block and block state id changes
-        // Other places using block id mappings: Spawn particle, entity metadata, entity spawn (falling blocks)
+        // Other places using block state id mappings: Spawn particle, entity metadata, entity spawn (falling blocks)
         // Tags and statistics use block ids
         final BlockRewriter<ClientboundPacketsOld> blockRewriter = new BlockRewriter<>(protocol, Type.POSITION1_14);
         blockRewriter.registerBlockAction(ClientboundPacketsOld.BLOCK_ACTION);
