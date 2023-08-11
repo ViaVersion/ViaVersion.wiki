@@ -121,7 +121,9 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
 
     @Override
     public void registerPackets() {
-        // Registery block and block state id changes
+        // Register block and block state id changes
+        // Other places using block id mappings: Spawn particle, entity metadata, entity spawn (falling blocks)
+        // Tags and statistics use block ids
         final BlockRewriter<ClientboundPacketsOld> blockRewriter = new BlockRewriter<>(protocol, Type.POSITION1_14);
         blockRewriter.registerBlockAction(ClientboundPacketsOld.BLOCK_ACTION);
         blockRewriter.registerBlockChange(ClientboundPacketsOld.BLOCK_CHANGE);
@@ -131,6 +133,7 @@ public final class InventoryPackets extends ItemRewriter<ClientboundPacketsOld, 
         blockRewriter.registerBlockEntityData(ClientboundPacketsOld.BLOCK_ENTITY_DATA);
 
         // Registers item id changes
+        // Other places using item ids are entity metadata, tags, statistics, effect
         registerSetCooldown(ClientboundPacketsOld.COOLDOWN);
         registerWindowItems1_17_1(ClientboundPacketsOld.WINDOW_ITEMS);
         registerSetSlot1_17_1(ClientboundPacketsOld.SET_SLOT);
