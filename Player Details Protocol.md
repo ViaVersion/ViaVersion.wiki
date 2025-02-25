@@ -1,0 +1,69 @@
+## Introduction
+Starting with ViaVersion 5.3.0, the player details protocol is an optional feature that allows platforms to communicate the native version of players across backend servers.
+This enables more accurate version-specific handling on backend servers for plugins like anti-cheats. The current implementation supports Velocity (and BungeeCord), 
+sending a player's native version to backend servers automatically.
+
+## Payload structure
+**ViaVersion installed on a Velocity/Bungee proxy**: 
+`vv:proxy_details`
+
+**Players using ViaFabric/ViaForge mods and joining the server**:
+`vv:mod_details`
+
+**Payload structure**:
+```json
+{
+  "platformVersion": "3.1.2",
+  "version": 760,
+  "versionName": "1.19.4"
+}
+```
+
+**platformVersion**: The version of the proxy/platform.
+
+**version**: The numeric protocol version of the player.
+
+**versionName**: The readable version name of the player’s client.
+
+## How to use this API as a plugin developer?
+
+> [!CAUTION]
+> Please be aware that only the `vv:proxy_details` channel when using ViaVersion on Velocity is validated and cannot be spoofed by players.
+> For the usage of `vv:mod_details` and other channels we recommend to add a configuration to your plugin as those might be incorrect/spoofed
+> by players.
+
+```java
+import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.plugin.messaging.PluginMessageListener;
+
+// Small without error handling
+public class ExamplePlugin extends JavaPlugin implements PluginMessageListener {
+
+  private static final String CHANNEL = "vv:proxy_details";
+  private static final Gson GSON = new Gson();
+
+  @Override
+  public void onEnable() {
+    this.getServer().getMessenger().registerIncomingPluginChannel(this, CHANNEL, this);
+  }
+
+  @Override
+  public void onDisable() {
+    this.getServer().getMessenger().unregisterIncomingPluginChannel(this);
+  }
+
+  @Override
+  public void onPluginMessageReceived(String channel, Player player, byte[] bytes) {
+    if (!channel.equals(CHANNEL)) {
+      return;
+    }
+    
+    final JsonObject payload = GSON.fromJson(new String(bytes), JsonObject.class);
+    final int version = payload.get("version").getAsInt();
+    // Store into a custom player object
+  }
+}
+```
