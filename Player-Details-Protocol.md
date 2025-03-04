@@ -29,8 +29,7 @@ sending a player's native version to backend servers automatically.
 
 > [!CAUTION]
 > **Please be aware that custom payload data can of course spoofed by players**. The `vv:proxy_details` channel **is only validated when ViaVersion is present on the proxy**.
-> If such spoofing can cause issues on your end, add a configuration to your plugin as those might be incorrect/spoofed
-> by players.
+> If such spoofing can cause issues on your end, add a configuration to your plugin and have the custom payload listeners **disabled by default**.
 
 ```java
 import com.google.gson.Gson;
