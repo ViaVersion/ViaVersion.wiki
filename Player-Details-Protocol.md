@@ -28,8 +28,8 @@ sending a player's native version to backend servers automatically.
 ## How to use this API as a plugin developer?
 
 > [!CAUTION]
-> Please be aware that only the `vv:proxy_details` channel when using ViaVersion on Velocity is validated and cannot be spoofed by players.
-> For the usage of `vv:mod_details` and other channels we recommend to add a configuration to your plugin as those might be incorrect/spoofed
+> **Please be aware that custom payload data can of course spoofed by players**. The `vv:proxy_details` channel **is only validated when ViaVersion is present on the proxy**.
+> If such spoofing can cause issues on your end, add a configuration to your plugin as those might be incorrect/spoofed
 > by players.
 
 ```java
