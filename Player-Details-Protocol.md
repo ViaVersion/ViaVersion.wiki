@@ -13,11 +13,14 @@ sending a player's native version to backend servers automatically.
 **Payload structure**:
 ```json
 {
+  "platformName": "Velocity",
   "platformVersion": "3.1.2",
   "version": 760,
   "versionName": "1.19.4"
 }
 ```
+
+**platformName**: The name of the software/platform.
 
 **platformVersion**: The version of the proxy/platform.
 
