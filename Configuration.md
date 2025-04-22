@@ -58,6 +58,10 @@ Colour](https://wiki.ess3.net/mc/) codes here.
 
 Due to changes in Minecraft some conversion errors may happen with unusual block ids / item ids / biome ids, this will hide warnings we print to the console.
 
+**suppress-text-component-conversion-warnings** - default: true (Boolean)
+
+This can be disabled for debugging purposes if text in chat/entities/items shows an error tag.
+
 ## Global Packet Limiter Options
 
 When building ViaVersion we came across a lot of issues with exploits where people could send lots of packets and crash a server (Just as a general Minecraft fault).
