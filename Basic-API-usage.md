@@ -34,6 +34,7 @@ controlled by ViaVersion it will return the servers version (e.g. reloads / play
 ```java
 ViaAPI api = Via.getAPI(); // Get the API
 int version = api.getPlayerVersion(player); // Get the protocol version
+ProtocolVersion version = Via.getAPI().getPlayerProtocolVersion(player); // Get more info about the version than just the raw protocol version number
 ```
 
 > [!CAUTION]
