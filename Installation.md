@@ -7,7 +7,7 @@ This page will guide you on installing ViaVersion, after installing you will hav
 
 ## Requirements
 
-- CraftBukkit / Spigot / Paper (some forks are not officially supported due to the changes they make) / Velocity
+- Paper (CraftBukkit / Spigot, some forks are not officially supported due to the changes they make) or Velocity
 - File Manager access
 - If you're using it on a proxy, e.g. Velocity: ensure it's updated!
 - Java 17+ ([details](https://github.com/ViaVersion/ViaVersion/wiki/Java-Requirements))
@@ -15,7 +15,7 @@ This page will guide you on installing ViaVersion, after installing you will hav
 > [!CAUTION]
 > **Common Mistake**
 >
-> If your setup uses a proxy (e.g. BungeeCord/Velocity) you only need to install it on **either** the proxy or the servers behind the proxy (whether they are Paper / Spigot / Sponge etc).
+> If your setup uses a proxy (e.g. Velocity) you only need to install it on **either** the proxy or the servers behind the proxy (whether they are Paper / Spigot / Sponge etc).
 >
 > If you choose to put it on the proxy, note that you will not be able to see yourself blocking swords with 1.8 servers, and software like anti-cheat may perform worse due to the translation being on a different level.
 
@@ -71,9 +71,9 @@ Once you have downloaded your ViaVersion.jar to the plugins folder, simply run y
 > ViaVersion will not work properly if you use a plugin manager and other plugins, please reboot your server. Additionally, make sure to read your startup log in case there are any errors!
 
 > [!NOTE]
-> **BungeeCord / Velocity**
+> **Velocity**
 >
-> BungeeCord/Velocity works by detecting the protocol of the sub servers, to read more about configuring this to work better click [here](https://viaversion.atlassian.net/wiki/spaces/VIAVERSION/pages/54100070/Configuration).
+> Velocity works by detecting the protocol of the sub servers, to read more about configuring this to work better click [here](https://viaversion.atlassian.net/wiki/spaces/VIAVERSION/pages/54100070/Configuration).
 
 ## Configuring ViaVersion
 
@@ -99,13 +99,15 @@ firewall)_
 
 **/viaversion list** - Provides a list of all users connected and their versions (also includes ProtocolSupport if installed)
 
+**/viaversion player** - Displays detailed information on a specific player's connection (or all players)
+
 **/viaversion pps** - Displays a list of all users packets per second.
 
 **/viaversion reload** - Reloads the config (some options may require a reboot)
 
-**/viaversion probe** - Probes servers for versions (BungeeCord only)
+**/viaversion probe** - Probes servers for versions (Velocity only)
 
-_The permission for all these commands is_ viaversion.admin _,in newer versions you can also use_ viaversion.command.<subcommand> _as a permission._
+The permission for all these commands is `viaversion.admin`, in newer versions you can also use `viaversion.command.<subcommand>` as a permission.
 
 ## Common Issues
 
@@ -115,7 +117,7 @@ You may need to disable **autoteam** if you use a tag plugin like ColoredTags, u
 
 **I am being kicked for Outdated Server?**
 
-Ensure you have updated BungeeCord to the latest version if you use it, otherwise take a look at your startup log and ensure you're connecting to the right server and
+Ensure you have updated Velocity to the latest version if you use it, otherwise take a look at your startup log and ensure you're connecting to the right server and
 that ViaVersion is installed.
 
 **My players are being kicked with /reload?! And I'm having issues after /reload!?**
@@ -127,12 +129,12 @@ take full effect.
 
 Our aim is to provide compatibility and balanced gameplay. This is not a feature of ViaVersion nor is it planned.
 
-**BungeeCord/Velocity isn't working?!**
+**Velocity isn't working?!**
 
-If you are using our plugin directly on BungeeCord/Velocity, it may take a few minutes for ViaVersion to probe your protocols of your subservers, you can read here for
+If you are using our plugin directly on Velocity, it may take a few minutes for ViaVersion to probe your protocols of your subservers, you can read here for
 more info.
 
-Otherwise ensure your BungeeCord/Velocity is updated.
+Otherwise ensure your Velocity is updated.
 
 If you use plugins on your proxy try without them, some may be outdated.
 
