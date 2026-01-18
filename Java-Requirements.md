@@ -9,3 +9,6 @@ ViaVersion requires java 17+ in general. Here are some things to note:
     * ViaVersion - https://ci.viaversion.com/job/ViaVersion-Java8/
     * ViaBackwards - https://ci.viaversion.com/view/ViaBackwards/job/ViaBackwards-Java8/
     * ViaRewind - https://ci.viaversion.com/view/ViaRewind/job/ViaRewind-Java8/
+
+## Upcoming Java 21 requirement
+At some point in the future, ViaVersion will require at least Java 21 to be run. Please make sure your server can run on Java 21+.
