@@ -9,7 +9,7 @@ Get started:
 
 Developer API:
 - [Basic API usage](Basic-API-usage)
-- [Server & Player Details Protocol](Server-&-Player-Details-Protocol)
+- [Server and Player Details Protocol](Server-and-Player-Details-Protocol)
 
 Implementing ViaVersion as a platform:
 - [Creating a new ViaVersion platform](Creating-a-new-ViaVersion-platform)
