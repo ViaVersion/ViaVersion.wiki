@@ -7,7 +7,7 @@ This page will guide you on installing ViaVersion, after installing you will hav
 
 ## Requirements
 
-- Paper (CraftBukkit / Spigot, some forks are not officially supported due to the changes they make) or Velocity
+- Paper (or CraftBukkit/Spigot; some forks are not officially supported due to the changes they make) or Velocity
 - File Manager access
 - If you're using it on a proxy, e.g. Velocity: ensure it's updated!
 - Java 17+ ([details](https://github.com/ViaVersion/ViaVersion/wiki/Java-Requirements))
