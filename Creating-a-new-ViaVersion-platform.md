@@ -209,7 +209,7 @@ Both methods must return the name of the pipeline handler. By default, ViaVersio
 // clientside = false: proxy software (backend connection, proxy <-> server) or server software
 final UserConnection connection = ViaChannelInitializer.createUserConnection(channel, true /* clientside */);
 
-final ViaInjector injector = Via.getPlatform().getInjector();
+final ViaInjector injector = Via.getManager().getInjector();
 channel.pipeline().addBefore("packet_decoder", injector.getEncoderName(), new ViaDecodeHandler(connection));
 channel.pipeline().addBefore("packet_encoder", injector.getDecoderName(), new ViaEncodeHandler(connection));
 //channel.pipeline().addBefore("packet_codec", injector.getEncoderName(), new ViaCodecHandler(connection));
