@@ -10,37 +10,9 @@ The bridge between ViaVersion and a server software or mod loader is called a *p
 
 ## Including ViaVersion
 
-Be aware that any ViaVersion platform must comply with the [GNU General Public License v3](https://github.com/ViaVersion/ViaVersion/blob/master/LICENSE), as the `viaversion-common` artifact is used.
+Any ViaVersion platform must comply with the [GNU General Public License v3](https://github.com/ViaVersion/ViaVersion/blob/master/LICENSE), as the `viaversion-common` artifact is required.
 
-### Maven
-
-```xml
-<repository>
-    <id>viaversion-repo</id>
-    <url>https://repo.viaversion.com</url>
-</repository>
-```
-
-```xml
-<dependency>
-    <groupId>com.viaversion</groupId>
-    <artifactId>viaversion-common</artifactId>
-    <version>[5.0.0,6.0.0)</version>
-    <scope>provided</scope>
-</dependency>
-```
-
-### Gradle
-
-```kotlin
-repositories {
-    maven("https://repo.viaversion.com")
-}
-
-dependencies {
-    compileOnly("com.viaversion:viaversion-common:VERSION") // Replace VERSION
-}
-```
+Refer to the [Basic API usage documentation](https://github.com/ViaVersion/ViaVersion/wiki/Basic-API-usage#maven) for the Maven coordinates. Ensure that you depend on `viaversion-common`, as it provides access to the required internal APIs.
 
 ## Implicit Required Dependencies
 
@@ -67,7 +39,9 @@ ViaVersion allows newer clients to join older server versions. The opposite dire
 
 # Creating a Platform Implementation
 
-## Package and Naming Conventions
+## Platform Base Class
+
+Create a class named `ProjectNamePlatform`. 
 
 It is recommended to place all ViaVersion-related classes in a dedicated package, for example:
 
@@ -79,10 +53,6 @@ Overrides of default classes should be prefixed with your project name:
 ```java
 public class ProjectNameInjector implements ViaInjector {}
 ```
-
-## Platform Base Class
-
-Create a class named `ProjectNamePlatform`.
 
 ### Single-connection platforms
 
