@@ -1,41 +1,150 @@
-> [!IMPORTANT]  
-> This page is currently being updated for the newly added server details protocol.
+# Server and Player Details Protocol
 
 ## Introduction
-Starting with ViaVersion 5.3.0, the player details protocol is an optional feature that allows platforms to communicate the native version of players across backend servers.
-This enables more accurate version-specific handling on backend servers for plugins like anti-cheats. The current implementation supports Velocity (and BungeeCord), 
-sending a player's native version to backend servers automatically.
 
-## Payload structure
-**ViaVersion installed on a Velocity/Bungee proxy**: 
-`vv:proxy_details`
+The Server and Player Details Protocol was added in **ViaVersion 5.3.0**.
+It allows ViaVersion platforms to exchange information about connected players and the server or application they connect to.
 
-**Players using ViaFabric/ViaForge mods and joining the server**:
-`vv:mod_details`
+The protocol uses custom payload channels and is optional.
 
-**Payload structure**:
+## Protocol Types
+
+There are two protocol parts:
+
+| Protocol       | Direction               | Purpose                               |
+| -------------- | ----------------------- | ------------------------------------- |
+| Player Details | Player → Server / Proxy | Information about the player’s client |
+| Server Details | Server / Proxy → Player | Information about the server          |
+
+Both may be used during the same connection.
+
+## Channels
+
+Each Via platform sends **at most one payload per channel**.
+
+| Channel             | Source                          |
+| ------------------- | ------------------------------- |
+| `vv:mod_details`    | Client mods                     |
+| `vv:app_details`    | Standalone apps (e.g. ViaProxy) |
+| `vv:proxy_details`  | Proxies                         |
+| `vv:server_details` | Backend servers                 |
+
+## Payload Format
+
+All payloads are UTF-8 encoded JSON objects.
+
+### Specification Version
+
+Every payload must include a specification version:
+
 ```json
 {
-  "platformName": "Velocity",
-  "platformVersion": "3.1.2",
+  "specVersion": 1
+}
+```
+
+| Field         | Description                    |
+| ------------- | ------------------------------ |
+| `specVersion` | Protocol specification version |
+
+## Player Details Protocol
+
+**Direction:**
+Player → Server / Proxy
+
+Player Details payloads describe the player’s client.
+
+A payload is sent when the client protocol version differs from the server version.
+
+### Example
+
+```json
+{
+  "specVersion": 1,
+  "platformName": "ViaFabricPlus",
+  "platformVersion": "3.3.1",
   "version": 760,
   "versionName": "1.19.4"
 }
 ```
 
-**platformName**: The name of the software/platform.
+### Fields
 
-**platformVersion**: The version of the proxy/platform.
+| Field             | Description             |
+| ----------------- | ----------------------- |
+| `platformName`    | Via platform name       |
+| `platformVersion` | Via platform version    |
+| `version`         | Client protocol version |
+| `versionName`     | Client version name     |
 
-**version**: The numeric protocol version of the player.
+### Platform Behavior
 
-**versionName**: The readable version name of the player’s client.
-
-## How to use this API as a plugin developer?
+* **ViaFabric / ViaFabricPlus / ViaForge**
+  Send `vv:mod_details` to the server.
+* **ViaProxy**
+  Sends `vv:app_details` to the server.
+* **Proxies (Velocity, BungeeCord)**
+  May send `vv:proxy_details` to the backend server when acting as the endpoint.
+* **Backend servers (Paper, Spigot)**
+  May send `vv:server_details` for internal use / other plugins.
 
 > [!CAUTION]
 > **Please be aware that custom payload data can of course spoofed by players**. The `vv:proxy_details` channel **is only validated when ViaVersion is present on the proxy**.
 > If such spoofing can cause issues on your end, add a configuration to your plugin and have the custom payload listeners **disabled by default**.
+
+## Server Details Protocol
+
+**Direction:**
+Server / Proxy → Player
+
+Server Details payloads describe the server version the player is connected to.
+
+### Example
+
+```json
+{
+  "specVersion": 1,
+  "version": 762,
+  "versionName": "1.20.2"
+}
+```
+
+### Fields
+
+| Field         | Description             |
+| ------------- | ----------------------- |
+| `version`     | Server protocol version |
+| `versionName` | Server version name     |
+
+### Platform Behavior
+
+* Backend servers send `vv:server_details` to the client.
+* Proxies send `vv:proxy_details` to the client.
+* Client mods send `vv:mod_details` to the client.
+* ViaProxy sends `vv:app_details` to the client.
+
+## Multiple Platforms
+
+During one connection:
+
+* Multiple channels may be used
+* One payload is sent per channel per platform
+* Payloads may arrive in any order
+
+### Example
+
+ViaFabricPlus → Velocity → Paper
+
+**Player receives**
+
+* `vv:server_details`
+* `vv:proxy_details`
+
+**Server receives**
+
+* `vv:mod_details`
+
+## Example Plugin (Paper)
 
 ```java
 import com.google.gson.Gson;
@@ -44,31 +153,32 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.plugin.messaging.PluginMessageListener;
 
-// Small without error handling
 public class ExamplePlugin extends JavaPlugin implements PluginMessageListener {
 
-  private static final String CHANNEL = "vv:proxy_details";
+  private static final String CHANNEL = "vv:mod_details";
   private static final Gson GSON = new Gson();
 
   @Override
   public void onEnable() {
-    this.getServer().getMessenger().registerIncomingPluginChannel(this, CHANNEL, this);
+    getServer().getMessenger().registerIncomingPluginChannel(this, CHANNEL, this);
   }
 
   @Override
   public void onDisable() {
-    this.getServer().getMessenger().unregisterIncomingPluginChannel(this);
+    getServer().getMessenger().unregisterIncomingPluginChannel(this);
   }
 
   @Override
   public void onPluginMessageReceived(String channel, Player player, byte[] bytes) {
-    if (!channel.equals(CHANNEL)) {
+    if (!CHANNEL.equals(channel)) {
       return;
     }
-    
-    final JsonObject payload = GSON.fromJson(new String(bytes), JsonObject.class);
-    final int version = payload.get("version").getAsInt();
-    // Store into a custom player object
+
+    JsonObject payload = GSON.fromJson(new String(bytes), JsonObject.class);
+    int version = payload.get("version").getAsInt();
+    String name = payload.get("versionName").getAsString();
+
+    // Use version data
   }
 }
 ```
