@@ -24,7 +24,7 @@ ViaVersion provides a Maven repository that you can use to implement the ViaVers
 </dependency>
 ```
 
-You may need to replace LATEST with the version number of the latest release, eg. 2.2.2.
+Replace LATEST with the version number of the latest release, eg. `5.7.0`.
 
 ## Get the players protocol version
 
