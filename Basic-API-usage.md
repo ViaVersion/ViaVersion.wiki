@@ -26,6 +26,18 @@ ViaVersion provides a Maven repository that you can use to implement the ViaVers
 
 Replace LATEST with the version number of the latest release, eg. `5.7.0`.
 
+## Gradle
+
+```kotlin
+repositories {
+    maven("https://repo.viaversion.com")
+}
+
+dependencies {
+    compileOnly("com.viaversion:viaversion-api:VERSION") // Replace VERSION
+}
+```
+
 ## Get the players protocol version
 
 You can get the protocol version from a player, List with all the Minecraft versions + protocol numbers (https://minecraft.wiki/w/Protocol_version), if a player is not
