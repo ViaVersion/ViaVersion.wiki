@@ -1,5 +1,3 @@
-# Server and Player Details Protocol
-
 ## Introduction
 
 The Server and Player Details Protocol was added in **ViaVersion 5.3.0**.
