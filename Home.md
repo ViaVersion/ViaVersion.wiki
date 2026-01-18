@@ -7,9 +7,9 @@ Get started:
 - [Java Requirements](Java-Requirements)
 - [Configuration](Configuration)
 
-Advanced usage:
+Developer API:
 - [Basic API usage](Basic-API-usage)
 - [Server & Player Details Protocol](Server-&-Player-Details-Protocol)
 
-Development:
+Implementing ViaVersion as a platform:
 - [Creating a new ViaVersion platform](Creating-a-new-ViaVersion-platform)
