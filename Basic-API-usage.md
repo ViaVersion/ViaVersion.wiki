@@ -7,7 +7,7 @@ ViaVersion provides an API for developers, this page will show you some basic us
 ViaVersion provides a Maven repository that you can use to implement the ViaVersion API inside your project.
 
 **Repository:**
-```
+```xml
 <repository>
     <id>viaversion-repo</id>
     <url>https://repo.viaversion.com</url>
@@ -15,7 +15,7 @@ ViaVersion provides a Maven repository that you can use to implement the ViaVers
 ```
 
 **Dependency:**
-```
+```xml
 <dependency>
     <groupId>com.viaversion</groupId>
     <artifactId>viaversion-api</artifactId>
