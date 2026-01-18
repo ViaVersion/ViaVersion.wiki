@@ -38,10 +38,9 @@ dependencies {
 }
 ```
 
-## Get the players protocol version
+## Get the player's protocol version
 
-You can get the protocol version from a player, List with all the Minecraft versions + protocol numbers (https://minecraft.wiki/w/Protocol_version), if a player is not
-controlled by ViaVersion it will return the servers version (e.g. reloads / player not fully logged in).
+You can get the [protocol version](https://minecraft.wiki/w/Protocol_version) of a player through the API:
 
 ```java
 ViaAPI api = Via.getAPI(); // Get the API
