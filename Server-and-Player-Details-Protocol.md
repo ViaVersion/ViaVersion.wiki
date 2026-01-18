@@ -1,11 +1,11 @@
-## Introduction
+# Introduction
 
 The Server and Player Details Protocol was added in **ViaVersion 5.3.0**.
 It allows ViaVersion platforms to exchange information about connected players and the server or application they connect to.
 
 The protocol uses custom payload channels and is optional.
 
-## Protocol Types
+# Protocol Types
 
 There are two protocol parts:
 
@@ -16,7 +16,7 @@ There are two protocol parts:
 
 Both may be used during the same connection.
 
-## Channels
+# Channels
 
 Each Via platform sends **at most one payload per channel**.
 
@@ -27,11 +27,11 @@ Each Via platform sends **at most one payload per channel**.
 | `vv:proxy_details`  | Proxies                         |
 | `vv:server_details` | Backend servers                 |
 
-## Payload Format
+# Payload Format
 
 All payloads are UTF-8 encoded JSON objects.
 
-### Specification Version
+## Specification Version
 
 Every payload must include a specification version:
 
@@ -45,7 +45,7 @@ Every payload must include a specification version:
 | ------------- | ------------------------------ |
 | `specVersion` | Protocol specification version |
 
-## Player Details Protocol
+# Player Details Protocol
 
 **Direction:**
 Player → Server / Proxy
@@ -54,7 +54,7 @@ Player Details payloads describe the player’s client.
 
 A payload is sent when the client protocol version differs from the server version.
 
-### Example
+## Example
 
 ```json
 {
@@ -66,7 +66,7 @@ A payload is sent when the client protocol version differs from the server versi
 }
 ```
 
-### Fields
+## Fields
 
 | Field             | Description             |
 | ----------------- | ----------------------- |
@@ -75,7 +75,7 @@ A payload is sent when the client protocol version differs from the server versi
 | `version`         | Client protocol version |
 | `versionName`     | Client version name     |
 
-### Platform Behavior
+## Platform Behavior
 
 * **ViaFabric / ViaFabricPlus / ViaForge**
   Send `vv:mod_details` to the server.
@@ -90,7 +90,7 @@ A payload is sent when the client protocol version differs from the server versi
 > **Please be aware that custom payload data can of course spoofed by players**. The `vv:proxy_details` channel **is only validated when ViaVersion is present on the proxy**.
 > If such spoofing can cause issues on your end, add a configuration to your plugin and have the custom payload listeners **disabled by default**.
 
-## Server Details Protocol
+# Server Details Protocol
 
 **Direction:**
 Server / Proxy → Player
@@ -107,21 +107,21 @@ Server Details payloads describe the server version the player is connected to.
 }
 ```
 
-### Fields
+## Fields
 
 | Field         | Description             |
 | ------------- | ----------------------- |
 | `version`     | Server protocol version |
 | `versionName` | Server version name     |
 
-### Platform Behavior
+## Platform Behavior
 
 * Backend servers send `vv:server_details` to the client.
 * Proxies send `vv:proxy_details` to the client.
 * Client mods send `vv:mod_details` to the client.
 * ViaProxy sends `vv:app_details` to the client.
 
-## Multiple Platforms
+# Multiple Platforms
 
 During one connection:
 
@@ -129,7 +129,7 @@ During one connection:
 * One payload is sent per channel per platform
 * Payloads may arrive in any order
 
-### Example
+## Example
 
 ViaFabricPlus → Velocity → Paper
 
@@ -142,7 +142,7 @@ ViaFabricPlus → Velocity → Paper
 
 * `vv:mod_details`
 
-## Example Plugin (Paper)
+# Example Plugin (Paper)
 
 ```java
 import com.google.gson.Gson;
