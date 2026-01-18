@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> This page is currently being updated for the newly added server details protocol.
+
 ## Introduction
 Starting with ViaVersion 5.3.0, the player details protocol is an optional feature that allows platforms to communicate the native version of players across backend servers.
 This enables more accurate version-specific handling on backend servers for plugins like anti-cheats. The current implementation supports Velocity (and BungeeCord), 
