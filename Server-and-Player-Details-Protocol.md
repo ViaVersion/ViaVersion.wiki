@@ -52,8 +52,6 @@ Player → Server / Proxy
 
 Player Details payloads describe the player’s client.
 
-A payload is sent when the client protocol version differs from the server version.
-
 ## Example
 
 ```json
