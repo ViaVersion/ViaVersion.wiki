@@ -77,7 +77,7 @@ A payload is sent when the client protocol version differs from the server versi
 | `versionName`     | Client version name       | 
 | `versionType`     | [See here](https://github.com/ViaVersion/ViaVersion/wiki/Server-and-Player-Details-Protocol#versiontype-values)                 |
 
-### VersionType Values
+### Version types
 
 | Value             | Description                              |
 | ----------------- | ---------------------------------------- |
