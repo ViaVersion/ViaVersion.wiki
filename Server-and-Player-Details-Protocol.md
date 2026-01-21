@@ -75,7 +75,7 @@ A payload is sent when the client protocol version differs from the server versi
 | `platformVersion` | Via platform version      |
 | `version`         | Client protocol version   |
 | `versionName`     | Client version name       | 
-| `versionType`     | See below                 |
+| `versionType`     | [See here](https://github.com/ViaVersion/ViaVersion/wiki/Server-and-Player-Details-Protocol#versiontype-values)                 |
 
 ### VersionType Values
 
@@ -118,7 +118,8 @@ Server Details payloads describe the server version the player is connected to.
 {
   "specVersion": 1,
   "version": 762,
-  "versionName": "1.20.2"
+  "versionName": "1.20.2",
+  "versionType": "RELEASE"
 }
 ```
 
@@ -128,6 +129,7 @@ Server Details payloads describe the server version the player is connected to.
 | ------------- | ----------------------- |
 | `version`     | Server protocol version |
 | `versionName` | Server version name     |
+| `versionType` | [See here](https://github.com/ViaVersion/ViaVersion/wiki/Server-and-Player-Details-Protocol#versiontype-values)                 |
 
 ## Platform Behavior
 
