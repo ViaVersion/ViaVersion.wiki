@@ -62,18 +62,33 @@ A payload is sent when the client protocol version differs from the server versi
   "platformName": "ViaFabricPlus",
   "platformVersion": "3.3.1",
   "version": 760,
-  "versionName": "1.19.4"
+  "versionName": "1.19.4",
+  "versionType": "RELEASE"
 }
 ```
 
 ## Fields
 
-| Field             | Description             |
-| ----------------- | ----------------------- |
-| `platformName`    | Via platform name       |
-| `platformVersion` | Via platform version    |
-| `version`         | Client protocol version |
-| `versionName`     | Client version name     |
+| Field             | Description               |
+| ----------------- | --------------------------|
+| `platformName`    | Via platform name         |
+| `platformVersion` | Via platform version      |
+| `version`         | Client protocol version   |
+| `versionName`     | Client version name       | 
+| `versionType`     | See below                 |
+
+### VersionType Values
+
+| Value             | Description                              |
+| ----------------- | ---------------------------------------- |
+| `CLASSIC`         | Classic versions (0.0.2a – 0.30)         |
+| `ALPHA_INITIAL`   | Alpha 1.0.0 – 1.0.17                     |
+| `ALPHA_LATER`     | Alpha 1.1.0 – 1.2.6                      |
+| `BETA_INITIAL`    | Beta 1.0 – 1.1_02                        |
+| `BETA_LATER`      | Beta 1.2 – 1.9-pre6 / 1.0.0-RC2          |
+| `RELEASE_INITIAL` | 1.0.0 – 13w39b                           |
+| `RELEASE`         | 13w41a → latest                          |
+| `SPECIAL`         | Non-standard versions (e.g. April Fools) |
 
 ## Platform Behavior
 
