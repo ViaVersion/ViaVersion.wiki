@@ -35,7 +35,7 @@ ViaVersion allows newer clients to join older server versions. The opposite dire
 * [ViaRewind](https://github.com/ViaVersion/ViaRewind) — Allows 1.8.x and 1.7.x clients to join 1.9+ servers (requires ViaBackwards)
 * [ViaLegacy](https://github.com/ViaVersion/ViaLegacy) — Allows clients to join servers running versions ≤ 1.7.10 (requires ViaVersion)
 * [ViaAprilFools](https://github.com/ViaVersion/ViaAprilFools) — Allows clients to join selected Minecraft snapshot versions (requires ViaBackwards)
-* [ViaBedrock](https://github.com/ViaVersion/ViaBedrock) — Allows clients to join Bedrock Edition servers (requires the latest ViaVersion and ViaLoader snapshot versions)
+* [ViaBedrock](https://github.com/ViaVersion/ViaBedrock) — Allows clients to join Bedrock Edition servers (requires the latest ViaVersion snapshot version)
 
 # Creating a Platform Implementation
 
